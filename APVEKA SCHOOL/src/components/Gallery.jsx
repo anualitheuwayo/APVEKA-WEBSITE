@@ -2,12 +2,12 @@ import './Gallery.css'
 import Photo from './Photo.jsx'
 
 const photos = [
-  { size: 'tall' },
-  { size: 'wide' },
-  { size: '' },
-  { size: '' },
-  { size: '' },
-  { size: 'wide' },
+  { size: 'tall', src: '/images/playing.png' },
+  { size: 'wide', src: '/images/computerlab.png' },
+  { size: '', src: '/images/creative art.png' },
+  { size: '', src: '/images/lunch.png' },
+  { size: '', src: '/images/science.png' },
+  { size: 'wide', src: '/images/annualsportday.png' },
 ]
 
 export default function Gallery() {

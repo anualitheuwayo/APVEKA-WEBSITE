@@ -9,6 +9,7 @@ const levels = [
     text: 'A gentle, play-based start that builds language, early numeracy and social skills.',
     points: ['Early reading and writing', 'Number work and problem solving', 'Creative arts, music and outdoor play'],
     photo: 'Nursery photo · 1200 × 675',
+    src: '/images/nursary.png',
   },
   {
     name: 'Primary',
@@ -17,6 +18,7 @@ const levels = [
     text: 'A solid academic foundation with room to discover talents and build character.',
     points: ['English, Kiswahili and Mathematics', 'Science, Social Studies and Religious Education', 'ICT, sports, music and clubs'],
     photo: 'Primary photo · 1200 × 675',
+    src: '/images/primary.png',
   },
 ]
 
@@ -32,7 +34,7 @@ export default function Academics() {
         <div className="levels">
           {levels.map((l) => (
             <div className="level" key={l.name}>
-              <Photo label={l.photo} />
+              <Photo src={l.src} label={l.photo} />
               <div className="level-body">
                 <span className="meta">{l.ages}</span>
                 <h3>{l.name}</h3>

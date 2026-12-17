@@ -1,6 +1,8 @@
 import './Admissions.css'
 import { useState } from 'react'
 
+const FORMSPREE_URL = 'https://formspree.io/f/xoewlgow' // paste your real ID
+
 const steps = [
   { title: 'Send an enquiry', text: 'Fill in the form or call the school office.' },
   { title: 'Visit the school', text: 'Tour our classrooms and meet the teachers.' },
@@ -25,20 +27,42 @@ export default function Admissions() {
   const [form, setForm] = useState(empty)
   const [errors, setErrors] = useState({})
   const [sent, setSent] = useState(false)
+  const [status, setStatus] = useState('idle') // idle | sending | error
 
   const update = (key) => (e) => {
     setForm({ ...form, [key]: e.target.value })
     setErrors({ ...errors, [key]: undefined })
   }
 
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault()
     const errs = validate(form)
     setErrors(errs)
-    if (Object.keys(errs).length === 0) {
-      // TODO: send `form` to your backend or email service here
-      setSent(true)
-      setForm(empty)
+    if (Object.keys(errs).length > 0) return
+
+    setStatus('sending')
+    setSent(false)
+    try {
+      const res = await fetch(FORMSPREE_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          'Parent name': form.pname,
+          'Phone': form.phone,
+          'Child name': form.cname,
+          'Class': form.cls,
+          'Message': form.msg,
+        }),
+      })
+      if (res.ok) {
+        setSent(true)
+        setForm(empty)
+        setStatus('idle')
+      } else {
+        setStatus('error')
+      }
+    } catch {
+      setStatus('error')
     }
   }
 
@@ -70,7 +94,7 @@ export default function Admissions() {
             <div className="f-grid">
               <div>
                 <label htmlFor="pname">Parent's name</label>
-                <input id="pname" placeholder="Jane Wanjiru" value={form.pname} onChange={update('pname')} style={errStyle('pname')} />
+                <input id="pname" placeholder="Ufitinema" value={form.pname} onChange={update('pname')} style={errStyle('pname')} />
                 <Err k="pname" />
               </div>
               <div>
@@ -80,7 +104,7 @@ export default function Admissions() {
               </div>
               <div>
                 <label htmlFor="cname">Child's name</label>
-                <input id="cname" placeholder="Amani" value={form.cname} onChange={update('cname')} style={errStyle('cname')} />
+                <input id="cname" placeholder="Uwayo" value={form.cname} onChange={update('cname')} style={errStyle('cname')} />
                 <Err k="cname" />
               </div>
               <div>
@@ -96,12 +120,25 @@ export default function Admissions() {
                 <textarea id="msg" placeholder="Any questions about the school" value={form.msg} onChange={update('msg')} />
               </div>
               <div className="full">
-                <button type="submit" className="btn btn-navy" style={{ width: '100%' }}>Send enquiry</button>
+                <button
+                  type="submit"
+                  className="btn btn-navy"
+                  style={{ width: '100%' }}
+                  disabled={status === 'sending'}
+                >
+                  {status === 'sending' ? 'Sending...' : 'Send enquiry'}
+                </button>
               </div>
             </div>
+
             {sent && (
               <div className="form-msg" style={{ display: 'block' }}>
-                Thank you. This is a preview, so the form isn't sending yet. Once the site is live, enquiries will reach the school office.
+                Thank you. We have received your enquiry and our office will contact you soon.
+              </div>
+            )}
+            {status === 'error' && (
+              <div className="form-msg" style={{ display: 'block' }}>
+                Something went wrong. Please try again or call the school office.
               </div>
             )}
           </form>

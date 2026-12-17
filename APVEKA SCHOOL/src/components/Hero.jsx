@@ -1,7 +1,7 @@
 import './Hero.css'
 // To add the background photo: put it in public/images (e.g. hero.jpg)
 // and set HERO_IMAGE = '/images/hero.jpg'
-const HERO_IMAGE = ''
+const HERO_IMAGE = '/images/homepage.png'
 
 export default function Hero() {
   return (

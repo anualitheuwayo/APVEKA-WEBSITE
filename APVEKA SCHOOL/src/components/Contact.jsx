@@ -2,7 +2,7 @@ import './Contact.css'
 
 const details = [
   { title: 'Address', value: 'Karenge, Rwanda' },
-  { title: 'Phone / WhatsApp', value: '+250 783 108 365' },
+  { title: 'Phone / WhatsApp', value: '+250 798 776 559' },
   { title: 'Email', value: 'info@apveka.school' },
   { title: 'Office hours', value: 'Mon – Fri, 7:00 am – 5:00 pm' },
 ]

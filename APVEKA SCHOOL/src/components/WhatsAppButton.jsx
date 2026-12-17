@@ -1,5 +1,5 @@
 import './WhatsAppButton.css'
-const WHATSAPP_LINK = 'https://wa.me/250783108365'
+const WHATSAPP_LINK = 'https://wa.me/250798776559'
 
 export default function WhatsAppButton() {
   return (

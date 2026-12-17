@@ -6,7 +6,7 @@ export default function About() {
     <section className="about" id="about">
       <div className="wrap">
         <div className="split">
-          <Photo label="School photo · 800 × 1000" />
+          <Photo src="/images/schoolimmage.png" label="School photo · 800 × 1000" />
           <div>
             <span className="label">About us</span>
             <h2>Nurturing learners from their first step</h2>
@@ -21,7 +21,7 @@ export default function About() {
         </div>
 
         <div className="quote">
-          <Photo label="Head teacher" />
+          <Photo src="/images/headmaster.png" label="Head teacher" />
           <div>
             <blockquote>"Every child who walks through our gate is seen, valued and supported. We look forward to welcoming your family."</blockquote>
             <cite><b>[Head Teacher's Name]</b> · Head Teacher</cite>
